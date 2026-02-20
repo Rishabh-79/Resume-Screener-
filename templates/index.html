@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Resume screener</title>
+        <style>
+            * {
+                box-sizing: border-box;
+                font-family: "Segoe UI", Roboto, Arial, sans-serif;
+            }
+        
+            body {
+                margin: 0;
+                min-height: 100vh;
+                background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                color: #fff;
+                padding: 20px;
+            }
+        
+            form {
+                background: #1e293b;
+                padding: 30px 35px;
+                border-radius: 12px;
+                width: 100%;
+                max-width: 520px;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+                display: flex;
+                flex-direction: column;
+            }
+        
+            label {
+                margin-top: 15px;
+                font-weight: 600;
+                color: #cbd5e1;
+            }
+        
+            input[type="file"],
+            textarea {
+                width: 100%;
+                margin-top: 6px;
+                padding: 10px;
+                border-radius: 6px;
+                border: none;
+                outline: none;
+                background: #334155;
+                color: #e5e7eb;
+                font-size: 14px;
+            }
+        
+            textarea {
+                min-height: 90px;
+                resize: vertical;
+            }
+        
+            input[type="submit"] {
+                margin-top: 22px;
+                padding: 12px;
+                background: #38bdf8;
+                color: #0f172a;
+                font-weight: bold;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+        
+            input[type="submit"]:hover {
+                background: #0ea5e9;
+                transform: translateY(-1px);
+            }
+        
+            #score {
+                margin-top: 25px;
+                color: #22c55e;
+                text-align: center;
+            }
+        
+            h2 {
+                margin-top: 15px;
+                text-align: center;
+            }
+        
+            p {
+                margin-top: 8px;
+                background: #020617;
+                padding: 12px;
+                border-radius: 8px;
+                color: #e5e7eb;
+                line-height: 1.5;
+                max-width: 520px;
+            }
+        </style>
+        
+    </head>
+    <body>
+        <h1>Resume Screener</h1>
+        <form action="/", method="POST", enctype="multipart/form-data">
+            <input type="file" name="resumeUpload">
+            <br>
+            <label>Job Description:</label>
+            <textarea name="JD" id="">Job Description</textarea>
+            <br>
+            <label>Skills Needed: </label>
+            <textarea name="skills"></textarea>
+            <br>
+            <input type="submit" name="" id="">
+        </form>
+
+        {% if p %}
+        <h1 id="score">Your score is {{ score }} out of 100.</h1>
+        <h2>Reccomendations: </h2>
+        <p>{{ rec }}</p>
+        {% endif %}
+    </body>
+</html>
