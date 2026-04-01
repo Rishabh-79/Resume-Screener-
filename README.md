@@ -209,7 +209,7 @@ MongoDB allows flexible storage for **unstructured resume data**.
 Clone the repository
 
 ```bash
-git clone https://github.com/username/resume-matching-system.git
+git clone https://github.com/Rishabh-79/Resume-Screener-.git
 cd resume-matching-system
 ```
 
