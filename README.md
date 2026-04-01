@@ -124,7 +124,6 @@ The AI analyzes:
 * Resume
 * Job Description
 
-```
 
 This assists recruiters in preparing relevant interview questions quickly.
 
