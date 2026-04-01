@@ -4,101 +4,161 @@
         <title>Resume screener</title>
         <style>
             * {
-                box-sizing: border-box;
-                font-family: "Segoe UI", Roboto, Arial, sans-serif;
-            }
-        
-            body {
-                margin: 0;
-                min-height: 100vh;
-                background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                color: #fff;
-                padding: 20px;
-            }
-        
-            form {
-                background: #1e293b;
-                padding: 30px 35px;
-                border-radius: 12px;
-                width: 100%;
-                max-width: 520px;
-                box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-                display: flex;
-                flex-direction: column;
-            }
-        
-            label {
-                margin-top: 15px;
-                font-weight: 600;
-                color: #cbd5e1;
-            }
-        
-            input[type="file"],
-            textarea {
-                width: 100%;
-                margin-top: 6px;
-                padding: 10px;
-                border-radius: 6px;
-                border: none;
-                outline: none;
-                background: #334155;
-                color: #e5e7eb;
-                font-size: 14px;
-            }
-        
-            textarea {
-                min-height: 90px;
-                resize: vertical;
-            }
-        
-            input[type="submit"] {
-                margin-top: 22px;
-                padding: 12px;
-                background: #38bdf8;
-                color: #0f172a;
-                font-weight: bold;
-                border: none;
-                border-radius: 8px;
-                cursor: pointer;
-                transition: all 0.2s ease;
-            }
-        
-            input[type="submit"]:hover {
-                background: #0ea5e9;
-                transform: translateY(-1px);
-            }
-        
-            #score {
-                margin-top: 25px;
-                color: #22c55e;
-                text-align: center;
-            }
-        
-            h2 {
-                margin-top: 15px;
-                text-align: center;
-            }
-        
-            p {
-                margin-top: 8px;
-                background: #020617;
-                padding: 12px;
-                border-radius: 8px;
-                color: #e5e7eb;
-                line-height: 1.5;
-                max-width: 520px;
-            }
+    box-sizing: border-box;
+    font-family: "Inter", "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #1e293b, #020617);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 15px;
+    color: #e2e8f0;
+}
+
+/* Title */
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Form Card */
+form {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(14px);
+    padding: 28px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 550px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Labels */
+label {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+/* Inputs */
+input[type="file"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.05);
+    background: rgba(2, 6, 23, 0.8);
+    color: #e2e8f0;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+textarea:focus,
+input[type="file"]:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 2px rgba(56,189,248,0.2);
+}
+
+/* Submit Button */
+input[type="submit"] {
+    margin-top: 15px;
+    padding: 12px;
+    background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+    color: #020617;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+input[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(14,165,233,0.4);
+}
+
+/* Table Styling */
+table {
+    margin-top: 40px;
+    width: 100%;
+    max-width: 900px;
+    border-collapse: collapse;
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(12px);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+/* Table Header */
+th {
+    background: rgba(56,189,248,0.15);
+    color: #38bdf8;
+    text-align: left;
+    padding: 14px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Table Cells */
+td {
+    padding: 14px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.9rem;
+    color: #cbd5f5;
+}
+
+/* Row Hover */
+tr:hover td {
+    background: rgba(56,189,248,0.08);
+    transition: 0.2s;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+
+    th {
+        display: none;
+    }
+
+    tr {
+        margin-bottom: 15px;
+        background: rgba(30, 41, 59, 0.8);
+        border-radius: 10px;
+        padding: 10px;
+    }
+
+    td {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px;
+    }
+
+    td::before {
+        font-weight: bold;
+        color: #38bdf8;
+    }
+}
         </style>
         
     </head>
     <body>
         <h1>Resume Screener</h1>
         <form action="/", method="POST", enctype="multipart/form-data">
-            <input type="file" name="resumeUpload">
+            <input type="file" name="resumeUpload" multiple>
             <br>
             <label>Job Description:</label>
             <textarea name="JD" id="">Job Description</textarea>
@@ -110,9 +170,24 @@
         </form>
 
         {% if p %}
-        <h1 id="score">Your score is {{ score }} out of 100.</h1>
-        <h2>Reccomendations: </h2>
-        <p>{{ rec }}</p>
+        
+        <table>
+            <tr>
+                <th>Person Info</th>
+                <th>Score</th>
+                <th>Reccomendations</th>
+                <th>Interview Ques</th>
+            </tr>
+            {% for i in results %}
+            <tr>
+                <td>{{ i.info }}</td>
+                <td>{{ i.score }}</td>
+                <td>{{ i.rec }}</td>
+                <td>{{ i.ques }}</td>
+            </tr>
+            {% endfor %}
+            
+        </table>
         {% endif %}
     </body>
 </html>
