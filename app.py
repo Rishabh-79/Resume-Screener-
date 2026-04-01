@@ -13,7 +13,8 @@ from DB_Insertor import Connection
 from groq import Groq
 import asyncio
 
-ai_client=Groq(api_key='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')
+api_key=os.getenv("APIKEY")
+ai_client=Groq(api_key)
 model=pipeline("zero-shot-classification", model="facebook/bart-large-mnli", device=-1)
 stfr=SentenceTransformer('all-MiniLM-L6-v2')
 app=FastAPI()
