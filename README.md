@@ -27,8 +27,8 @@ Additionally, the system integrates with the **Groq API** to automatically gener
 ---
 
 # Project Structure
-
-resume-screening-app/
+```
+resume-screener/
 
 │
 ├── templates/
@@ -45,7 +45,7 @@ resume-screening-app/
 ├── detector.py
 ├── requirements.txt
 └── README.md
-
+```
 # Key Features
 
 ## Resume Parsing
